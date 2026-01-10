@@ -4,3 +4,62 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+anyhow = { version = "1.0.100", features = ["backtrace"] }
+bevy = { version = "0.17.3", features = ["dynamic_linking", "file_watcher"] }
+bevy-inspector-egui = "0.35.0"
+bevy_a11y = "0.17.3"
+bevy_asset_loader = { version = "0.24.0", features = ["2d", "progress_tracking"] }
+bevy_common_assets = { version = "0.14.0", features = ["json", "ron", "toml", "yaml"] }
+bevy_console = "0.16.0"
+bevy_easings = "0.17.1"
+bevy_egui = { version = "0.38.1", features = ["accesskit", "bevy_a11y", "serde"] }
+bevy_enhanced_input = "0.20.1"
+bevy_fluent = "0.13.0"
+bevy_kira_audio = { version = "0.24.0", features = ["flac", "wav"] }
+bevy_mod_scripting = "0.17.0"
+bevy_simple_prefs = "0.7.1"
+bevy_spritesheet_animation = "5.0.0"
+bevy_svg = "0.17.1"
+bevy_text_edit = "0.7.0"
+bevy_vector_shapes = "0.11.0"
+bevy_yarnspinner = "0.6.0"
+bevy_yarnspinner_example_dialogue_view = "0.6.0"
+chrono = { version = "0.4.42", features = ["serde"] }
+clap = { version = "4.5.54", features = ["derive"] }
+dotenvy = "0.15.7"
+iyes_progress = "0.15.0"
+log = { version = "*", features = ["max_level_debug", "release_max_level_warn"] }
+mlua = { version = "0.11.5", features = ["luau", "luau-jit", "serde", "anyhow"] }
+moonshine-save = "0.6.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+thiserror = "2.0.17"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", features = ["json", "serde", "serde_json"] }
+
+# Enable a small amount of optimization in the dev profile.
+[profile.dev]
+opt-level = 1
+
+# Enable a large amount of optimization in the dev profile for dependencies.
+[profile.dev.package."*"]
+opt-level = 3
+
+# Enable more optimization in the release profile at the cost of compile time.
+[profile.release]
+# Compile the entire crate as one unit.
+# Slows compile times, marginal improvements.
+codegen-units = 1
+# Do a second optimization pass over the entire program, including dependencies.
+# Slows compile times, marginal improvements.
+lto = "thin"
+
+# Optimize for size in the wasm-release profile to reduce load times and bandwidth usage on web.
+[profile.wasm-release]
+# Default to release profile values.
+inherits = "release"
+# Optimize with size in mind (also try "z", sometimes it is better).
+# Slightly slows compile times, great improvements to file size and runtime performance.
+opt-level = "s"
+# Strip all debugging information from the binary to slightly reduce file size.
+strip = "debuginfo"
